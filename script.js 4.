@@ -1,0 +1,108 @@
+const bonneDate = "2026-05-17";
+
+const dateForm = document.getElementById("date-form");
+const dateInput = document.getElementById("date-input");
+const error = document.getElementById("error");
+
+const pageDate = document.getElementById("page-date");
+const pageEnvelope = document.getElementById("page-envelope");
+const pageLetter = document.getElementById("page-letter");
+const envelope = document.getElementById("envelope");
+
+dateForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  if (dateInput.value === bonneDate) {
+    pageDate.classList.add("hidden");
+    pageEnvelope.classList.remove("hidden");
+    error.textContent = "";
+  } else {
+    error.textContent =
+      "Ce n'est pas la bonne date, mon cœur. Réessaie ❤️";
+  }
+});
+
+envelope.addEventListener("click", function () {
+  envelope.classList.add("opened");
+
+  setTimeout(function () {
+    pageEnvelope.classList.add("hidden");
+    pageLetter.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, 700);
+});
+
+
+const heartContainer = document.getElementById("falling-hearts");
+
+function makeHeart() {
+  if (!heartContainer) return;
+
+  const heart = document.createElement("span");
+  heart.className = "falling-heart";
+  heart.textContent = ["❤️", "💕", "💗", "💖", "♡"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = 14 + Math.random() * 20 + "px";
+  heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+
+  heartContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8500);
+}
+
+function magicBurst() {
+  const rect = envelope.getBoundingClientRect();
+
+  for (let i = 0; i < 24; i++) {
+    const particle = document.createElement("span");
+    particle.className = "magic-particle";
+    particle.textContent = ["✨", "💖", "⭐", "💕"][
+      Math.floor(Math.random() * 4)
+    ];
+
+    particle.style.left = rect.left + rect.width / 2 + "px";
+    particle.style.top = rect.top + rect.height / 2 + "px";
+    particle.style.setProperty("--dx", (Math.random() - 0.5) * 400 + "px");
+    particle.style.setProperty("--dy", (Math.random() - 0.5) * 350 + "px");
+
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 1300);
+  }
+}
+
+setInterval(makeHeart, 700);
+
+// On déclenche les étoiles au clic sur l'enveloppe.
+envelope.addEventListener("click", magicBurst);
+
+const music = document.getElementById("love-music");
+const musicButton = document.getElementById("music-button");
+
+// Colle ici l'URL directe d'un fichier audio MP3 autorisé.
+const musicUrl = "";
+
+if (music && musicButton) {
+  musicButton.addEventListener("click", async () => {
+    if (!musicUrl) {
+      alert("Ajoute d'abord l'URL d'une musique dans le code JS ❤️");
+      return;
+    }
+
+    if (!music.src) music.src = musicUrl;
+
+    try {
+      if (music.paused) {
+        await music.play();
+        musicButton.textContent = "⏸️ Mettre la musique en pause";
+      } else {
+        music.pause();
+        musicButton.textContent = "🎵 Écouter notre musique";
+      }
+    } catch {
+      alert("La musique ne peut pas être lue. Essaie une autre URL audio.");
+    }
+  });
+}
